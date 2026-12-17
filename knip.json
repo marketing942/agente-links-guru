@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "links-guru/instalar.mjs",
+    "links-guru/atualizar.mjs",
+    "links-guru/gerar-vendedores.mjs"
+  ],
+  "ignoreBinaries": [
+    "vercel"
+  ],
+  "ignoreDependencies": [
+    "@biomejs/biome"
+  ]
+}
