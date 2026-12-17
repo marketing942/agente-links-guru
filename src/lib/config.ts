@@ -45,6 +45,13 @@ export const config = {
  * @throws Error when the variable is missing or still contains a placeholder.
  */
 function requireEnv(name: RequiredEnvironmentVariable): string {
+  // Durante o build da Vercel as variáveis podem não existir; só valem em execução.
+  if (process.env.NEXT_PHASE === "phase-production-build") {
+    return (
+      process.env[name] ??
+      (name === "REDIS_URL" ? "redis://build-placeholder:6379" : "build-placeholder")
+    );
+  }
   const value = process.env[name];
   if (!value || value.endsWith("...")) {
     throw new Error(`${name} must be set (see .env.example)`);
